@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sách - Daisy Book Admin</title>
+    <style>
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+        :root {
+            --primary-green: #bce99c; 
+            --dark-green: #68a042;
+            --light-green: #e6f7d9;
+            --text-main: #333;
+            --text-muted: #777;
+            --bg-gray: #f5f6fa;
+            --border-color: #eee;
+            --daisy-brown: #7A4B3A;
+        }
+        body { background-color: var(--bg-gray); display: flex; height: 100vh; overflow: hidden; color: var(--text-main); }
+
+       
+        .sidebar { width: 250px; background-color: #fff; border-right: 1px solid var(--border-color); display: flex; flex-direction: column; }
+        .sidebar-logo { height: 80px; background-color: var(--light-green); display: flex; align-items: center; padding-left: 20px; font-family: 'Courier New', Courier, monospace; font-size: 24px; font-weight: 900; color: var(--daisy-brown); text-transform: uppercase; line-height: 1; }
+        .sidebar-logo span { display: block; margin-left: 30px; }
+        .sidebar-menu { padding: 20px 0; overflow-y: auto; }
+        .menu-group { font-size: 12px; font-weight: bold; color: #999; margin: 15px 0 5px 20px; text-transform: uppercase; }
+        .menu-item { display: flex; align-items: center; padding: 12px 20px; color: #555; text-decoration: none; font-size: 14px; transition: 0.2s; }
+        .menu-item:hover { background-color: #f9f9f9; color: var(--dark-green); }
+        .menu-item.active { background-color: var(--light-green); color: var(--dark-green); font-weight: bold; border-right: 3px solid var(--dark-green); }
+        .menu-item svg { width: 18px; height: 18px; margin-right: 15px; opacity: 0.7; }
+
+      
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+        
+     .topbar { height: 80px; background-color: var(--primary-green); display: flex; justify-content: space-between; align-items: center; padding: 0 30px; }
+        .topbar-title { font-size: 20px; font-weight: bold; color: var(--text-main); }
+        .topbar-actions { display: flex; gap: 15px; }
+        .btn-topbar { padding: 8px 15px; background-color: rgba(255,255,255,0.5); border: none; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; color: #333; display: flex; align-items: center; gap: 8px; }
+        .btn-topbar.admin { background-color: #fff; }
+
+      
+        .content-area { padding: 30px; overflow-y: auto; flex: 1; }
+        .page-header { margin-bottom: 20px; }
+        .page-title { font-size: 24px; font-weight: bold; display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+        .breadcrumb { font-size: 13px; color: var(--text-muted); }
+
+        
+       .toolbar { display: flex; justify-content: space-between; margin-bottom: 20px; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .search-box { width: 400px; padding: 10px 15px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; outline: none; }
+        .action-buttons { display: flex; gap: 10px; }
+        .btn { padding: 9px 15px; border: none; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+        .btn-filter { background-color: #fff; border: 1px solid #ddd; color: #555; }
+        .btn-export { background-color: #fff; border: 1px solid #ddd; color: var(--dark-green); }
+        .btn-add { background-color: var(--dark-green); color: #fff; }
+
+     
+        .table-container { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background-color: var(--light-green); padding: 15px; font-size: 13px; color: var(--text-main); }
+        td { padding: 15px; border-bottom: 1px solid var(--border-color); font-size: 14px; vertical-align: middle; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background-color: #fcfcfc; }
+        
+        .price { color: #e53935; font-weight: bold; }
+        .book-icon { width: 30px; height: 35px; background-color: var(--light-green); border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; color: var(--dark-green); }
+        .book-icon.red { background-color: #ffebee; color: #e53935; }
+        .book-icon.blue { background-color: #e3f2fd; color: #1976d2; }
+        .book-icon.black { background-color: #eceff1; color: #333; }
+
+      
+        .status { padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; display: inline-block; }
+        .status.active { background-color: #e8f5e9; color: #2e7d32; }
+        .status.out { background-color: #ffebee; color: #c62828; }
+        .status.hidden { background-color: #fff3e0; color: #ef6c00; }
+        .status::before { content: "●"; margin-right: 5px; font-size: 10px; }
+
+    
+        .btn-sm { padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer; border: 1px solid; background: #fff; }
+        .btn-edit { border-color: var(--dark-green); color: var(--dark-green); margin-right: 5px; }
+        .btn-delete { border-color: #e53935; color: #e53935; }
+
+        .pagination { display: flex; justify-content: center; align-items: center; margin-top: 20px; gap: 5px; flex-direction: column; }
+        .page-numbers { display: flex; gap: 5px; }
+        .page-btn { width: 30px; height: 30px; display: flex; justify-content: center; align-items: center; border: 1px solid #ddd; background: #fff; border-radius: 4px; cursor: pointer; color: #555; text-decoration: none; font-size: 14px; }
+        .page-btn.active { background-color: var(--light-green); border-color: var(--dark-green); color: var(--dark-green); font-weight: bold; }
+        .page-info { font-size: 12px; color: #888; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">DAISY<br><span>BOOK</span></div>
+<div class="sidebar-menu">
+            <div class="menu-group">Tổng quan</div>
+            <a href="#" class="menu-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm0 10h8v8H3v-8zm10-10h8v8h-8V3zm0 10h8v8h-8v-8z"/></svg>
+                Dashboard
+            </a>
+            
+            <div class="menu-group">Quản lý</div>
+            <a href="#" class="menu-item active">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                Quản lý sách
+            </a>
+            <a href="#" class="menu-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                Khách hàng
+            </a>
+            <a href="#" class="menu-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                Đơn hàng
+            </a>
+
+            <div class="menu-group">Báo cáo</div>
+            <a href="#" class="menu-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3v18h18v-2H5V3H3zm6 14h-2v-5h2v5zm4 0h-2v-9h2v9zm4 0h-2V7h2v10z"/></svg>
+                Thống kê
+            </a>
+
+            <div class="menu-group">Hệ thống</div>
+            <a href="#" class="menu-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+                Cài đặt
+            </a>
+            <a href="#" class="menu-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+                Đăng xuất
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-title">Trang quản trị</div>
+            <div class="topbar-actions">
+                <button class="btn-topbar">Thông báo</button>
+                <button class="btn-topbar admin">Admin</button>
+            </div>
+        </header>
+
+        <div class="content-area">
+            
+            <div class="page-header">
+                <div class="page-title">Quản lý sách</div>
+                <div class="breadcrumb">Dashboard > Quản lý sách</div>
+            </div>
+
+            <div class="toolbar">
+                <input type="text" class="search-box" placeholder="Tìm tên sách, tác giả...">
+                <div class="action-buttons">
+                    <button class="btn btn-filter">Lọc</button>
+                    <button class="btn btn-export">Xuất Excel</button>
+                    <button class="btn btn-add">+ Thêm sách mới</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Bìa</th>
+                            <th>Tên sách</th>
+                            <th>Tác giả</th>
+                            <th>Danh mục</th>
+                            <th>Giá bán</th>
+                            <th>Tồn kho</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#001</td>
+                            <td><div class="book-icon">B</div></td>
+                            <td><b>Hồ Điệp Kinh Ngư</b></td>
+                            <td>Tuế Kiến</td>
+                            <td>Văn học</td>
+                            <td class="price">215.400đ</td>
+                            <td>48</td>
+                            <td><span class="status active">Đang bán</span></td>
+                            <td>
+                                <button class="btn-sm btn-edit">Sửa</button>
+                                <button class="btn-sm btn-delete">Xóa</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#002</td>
+                            <td><div class="book-icon red">B</div></td>
+                            <td><b>Hồ Sơ Tâm Lý Học</b></td>
+                            <td>Nhiều tác giả</td>
+                            <td>Tâm lý học</td>
+                            <td class="price">295.900đ</td>
+                            <td>112</td>
+                            <td><span class="status active">Đang bán</span></td>
+                            <td>
+                                <button class="btn-sm btn-edit">Sửa</button>
+                                <button class="btn-sm btn-delete">Xóa</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#003</td>
+                            <td><div class="book-icon">B</div></td>
+                            <td><b>Tăng Hạ</b></td>
+                            <td>Ngải Ngư</td>
+                            <td>Văn học</td>
+                            <td class="price">239.300đ</td>
+                            <td>0</td>
+                            <td><span class="status out">Hết hàng</span></td>
+                            <td>
+                                <button class="btn-sm btn-edit">Sửa</button>
+                                <button class="btn-sm btn-delete">Xóa</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#004</td>
+                            <td><div class="book-icon blue">B</div></td>
+                            <td><b>Đắc Nhân Tâm</b></td>
+                            <td>Dale Carnegie</td>
+                            <td>Kỹ năng sống</td>
+                            <td class="price">110.000đ</td>
+                            <td>185</td>
+                            <td><span class="status hidden">Ẩn</span></td>
+                            <td>
+                                <button class="btn-sm btn-edit">Sửa</button>
+                                <button class="btn-sm btn-delete">Xóa</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <div class="page-numbers">
+                    <a href="#" class="page-btn">&lt;</a>
+                    <a href="#" class="page-btn active">1</a>
+                    <a href="#" class="page-btn">2</a>
+                    <a href="#" class="page-btn">3</a>
+                    <a href="#" class="page-btn">&gt;</a>
+                </div>
+                <div class="page-info">Hiển thị 1 - 5 / 84 sách</div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

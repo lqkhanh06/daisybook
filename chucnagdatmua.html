@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { padding: 30px; color: #333; }
+        .container { max-width: 1000px; margin: auto; display: flex; gap: 40px; flex-wrap: wrap; }
+        .logo { font-size: 32px; font-weight: 900; color: #7A5C43; width: 100%; margin-bottom: 20px; letter-spacing: 1px; }
+        .col-l { flex: 3; min-width: 300px; }
+        .col-r { flex: 2; background: #fafafa; padding: 20px; border-radius: 8px; min-width: 300px; height: max-content; }
+        a { color: #338bc9; text-decoration: none; }
+        h2 { font-size: 18px; margin: 20px 0 10px; font-weight: 500; }
+        .text-sm { font-size: 14px; margin-bottom: 15px; color: #555; }
+        .input { width: 100%; padding: 12px; border: 1px solid #d9d9d9; border-radius: 4px; margin-bottom: 15px; outline: none; font-size: 14px; }
+        .input:focus { border-color: #338bc9; }
+        .grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 15px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 10px;}
+        .box { border: 1px solid #d9d9d9; border-radius: 4px; margin-bottom: 20px; }
+        .radio { padding: 15px; border-bottom: 1px solid #d9d9d9; display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; }
+        .radio:last-child { border: none; }
+        .sub-form { padding: 0 15px 15px; background: #fafafa; }
+        .sub-form .input { margin-bottom: 0; margin-top: 10px;}
+        .ship-box { border: 1px solid #d9d9d9; height: 120px; display: flex; align-items: center; justify-content: center; color: #ccc; font-size: 40px; border-radius: 4px;}
+        
+        /* Cột Phải */
+        .flex { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+        .prod { margin-bottom: 20px; font-size: 13px; align-items: flex-start; }
+        .prod img { width: 50px; height: 70px; border: 1px solid #ddd; object-fit: cover; }
+        .price { color: #276d49; font-weight: 500; white-space: nowrap; }
+        .btn { padding: 0 20px; background: #cdd1d5; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; color: #555; height: 42px;}
+        .tag { background: #eaf3ff; border: 1px solid #b3d4fc; color: #338bc9; padding: 12px; border-radius: 4px; font-size: 13px; margin: 15px 0 25px; }
+        .total { border-top: 1px solid #ddd; padding-top: 20px; font-size: 16px; margin-top: 15px; }
+        .total b { color: #d32f2f; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">DAISY<br>BOOK</div>
+        
+        <div class="col-l">
+            <div class="text-sm"><a href="#">Giỏ hàng</a> ❯ Thông tin giao hàng</div>
+            <h2>Thông tin giao hàng</h2>
+            <div class="text-sm">Bạn đã có tài khoản? <a href="#">Đăng nhập</a></div>
+            
+            <input class="input" placeholder="Họ và tên">
+            <div class="grid-2">
+                <input class="input" placeholder="Email" style="margin:0">
+                <input class="input" placeholder="Số điện thoại" style="margin:0">
+            </div>
+            <br>
+            <div class="box">
+                <label class="radio"><input type="radio" name="ship" checked> Giao tận nơi</label>
+                <div class="sub-form">
+                    <input class="input" placeholder="Địa chỉ">
+                    <div class="grid-3">
+                        <input class="input" placeholder="Tỉnh / thành">
+                        <input class="input" placeholder="Quận / huyện">
+                        <input class="input" placeholder="Phường / xã">
+                    </div>
+                </div>
+                <label class="radio"><input type="radio" name="ship"> Nhận tại cửa hàng</label>
+            </div>
+
+            <h2>Phương thức vận chuyển</h2>
+            <div class="ship-box">✉</div>
+        </div>
+
+        <div class="col-r">
+            <div class="flex prod">
+                <img src="https://i.pinimg.com/1200x/ca/ad/ed/caaded9f25c5e51f6d63961bd4625c4c.jpg" alt="Sách">
+                <div style="flex:1">TRUYỆN TRANH | Tủ sách khoa học - Shin cậu bé bút chì<br><small style="color:#888; display:block; margin-top:5px">Tập 1</small></div>
+                <div class="price">199,100 đ</div>
+            </div>
+            
+            <div class="flex" style="justify-content: flex-start; margin-bottom: 10px;">
+                <input class="input" placeholder="Mã giảm giá" style="margin:0">
+                <button class="btn">Sử dụng</button>
+            </div>
+            
+            <a href="#" class="text-sm" style="display:block;">ⓘ Xem thêm mã giảm giá</a>
+            <div class="tag">Giảm Ship 100%</div>
+            
+            <div class="flex text-sm" style="margin-bottom:10px"><span>Tạm tính</span><span class="price">199,100 đ</span></div>
+            <div class="flex text-sm"><span>Phí vận chuyển</span><span class="price">20,100 đ</span></div>
+            <div class="flex total"><span>Tổng cộng</span><b>219,200 đ</b></div>
+        </div>
+    </div>
+</body>
+</html>
